@@ -34,14 +34,14 @@ public struct FitpassScanStyle {
     public var ovalSuccessColor: Color
 
     public init(
-        accent: Color = .hex("#D6453D"),
+        accent: Color = Color(red: 214 / 255, green: 69 / 255, blue: 61 / 255), // #D6453D
         pageBackground: Color = .white,
         subtitle: String = "Hold your head within the frame to complete the scan",
-        subtitleColor: Color = .hex("#6B6F76"),
+        subtitleColor: Color = Color(red: 107 / 255, green: 111 / 255, blue: 118 / 255), // #6B6F76
         showRecordingIndicator: Bool = false,
         showCancelButton: Bool = false,
-        ovalScanColor: Color = .hex("#D6453D"),
-        ovalSuccessColor: Color = .hex("#1FAA59")
+        ovalScanColor: Color = Color(red: 214 / 255, green: 69 / 255, blue: 61 / 255), // #D6453D
+        ovalSuccessColor: Color = Color(red: 31 / 255, green: 170 / 255, blue: 89 / 255) // #1FAA59
     ) {
         self.accent = accent
         self.pageBackground = pageBackground
