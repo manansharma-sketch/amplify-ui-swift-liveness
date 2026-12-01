@@ -156,11 +156,14 @@ extension _LivenessViewController: FaceLivenessViewControllerPresenter {
         DispatchQueue.main.async { [weak self] in
             self?.viewModel.livenessState.displayingFreshness()
         }
+        // Fitpass: the colours go full screen, above the Fitpass layout, when it hosts the view.
+        // The hosted view belongs to that layout and is left in place (cleared) at the end.
+        let targetView = viewModel.externalFreshnessView ?? self.freshnessView
         self.freshness.showColorSequences(
             colorSequences,
             width: UIScreen.main.bounds.width,
             height: UIScreen.main.bounds.height,
-            view: self.freshnessView,
+            view: targetView,
             onNewColor: { [weak self] colorEvent in
                 self?.viewModel.sendColorDisplayedEvent(colorEvent)
             },
@@ -179,6 +182,14 @@ extension _LivenessViewController: FaceLivenessViewControllerPresenter {
 
             // drop any previous oval so a redraw replaces it rather than layering over it
             self.ovalView?.removeFromSuperview()
+
+            // Fitpass: the Fitpass layout draws its own oval mask and edge
+            guard self.viewModel.drawsFaceGuide else {
+                self.ovalView = nil
+                self.ovalRect = ovalRect
+                self.ovalExists = true
+                return
+            }
 
             // The guide covers the whole screen, not just the camera preview, so no black shows
             // above or below the preview. It follows the view's size and places the oval, which

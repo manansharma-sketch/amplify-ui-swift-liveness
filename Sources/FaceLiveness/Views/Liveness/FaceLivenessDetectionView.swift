@@ -35,6 +35,8 @@ public struct FaceLivenessDetectorView: View {
     let disableStartView: Bool
     let challengeOptions: ChallengeOptions
     var cancelButtonOptions = CancelButtonOptions()
+    /// Fitpass: set by ``FitpassFaceLivenessDetectorView`` to show the Fitpass layout.
+    var fitpass: FitpassConfiguration?
     let onCompletion: (Result<Void, FaceLivenessDetectionError>) -> Void
 
     let sessionTask: Task<FaceLivenessSession, Error>
@@ -140,7 +142,7 @@ public struct FaceLivenessDetectorView: View {
         // one full-screen fill for every state, so the app's own background never shows, even
         // around a state whose content is smaller than the screen
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(theme.colors.background.edgesIgnoringSafeArea(.all))
+        .background((fitpass?.style.pageBackground ?? theme.colors.background).edgesIgnoringSafeArea(.all))
         .background(
             InterfaceOrientationReader(
                 onTransition: orientationObserver.beginTransition(with:),
@@ -158,6 +160,8 @@ public struct FaceLivenessDetectorView: View {
             // state dismisses and fires the host's completion exactly once
             switch output.state {
             case .completed:
+                // Fitpass: success is reported after the green edge and shrink have played
+                guard fitpass == nil else { break }
                 isPresented = false
                 onCompletion(.success(()))
             case .encounteredUnrecoverableError(let error):
@@ -182,8 +186,20 @@ public struct FaceLivenessDetectorView: View {
     private var content: some View {
         switch displayState {
         case .awaitingChallengeType:
-            LoadingPageView()
+            Group {
+                if let fitpass {
+                    fitpassLayout(fitpass, showsCamera: false)
+                } else {
+                    LoadingPageView()
+                }
+            }
             .onAppear {
+                if fitpass != nil {
+                    viewModel.drawsFaceGuide = false
+                    if viewModel.externalFreshnessView == nil {
+                        viewModel.externalFreshnessView = FreshnessView()
+                    }
+                }
                 Task {
                     do {
                         let session = try await sessionTask.value
@@ -208,15 +224,27 @@ public struct FaceLivenessDetectorView: View {
                 }
             }
         case .awaitingCameraPermission(let challenge):
-            CameraPermissionView(displayingCameraPermissionsNeededAlert: $displayingCameraPermissionsNeededAlert)
-                .onAppear {
-                    checkCameraPermission(for: challenge)
+            Group {
+                if let fitpass {
+                    fitpassLayout(fitpass, showsCamera: false)
+                } else {
+                    CameraPermissionView(displayingCameraPermissionsNeededAlert: $displayingCameraPermissionsNeededAlert)
                 }
+            }
+            .onAppear {
+                checkCameraPermission(for: challenge)
+            }
         case .awaitingLivenessSession:
-            Color.clear
-                .onAppear {
-                    advanceIfWaitingOnPortrait()
+            Group {
+                if let fitpass {
+                    fitpassLayout(fitpass, showsCamera: false)
+                } else {
+                    Color.clear
                 }
+            }
+            .onAppear {
+                advanceIfWaitingOnPortrait()
+            }
         case .displayingGetReadyView(let challenge, let cameraPosition):
             GetReadyPageView(
                 onBegin: {
@@ -235,15 +263,21 @@ public struct FaceLivenessDetectorView: View {
                 setScreenForCheck()
             }
         case .displayingLiveness:
-            _FaceLivenessDetectionView(
-                viewModel: viewModel,
-                cancelButtonOptions: cancelButtonOptions,
-                videoView: {
-                    CameraView(
-                        faceLivenessDetectionViewModel: viewModel
+            Group {
+                if let fitpass {
+                    fitpassLayout(fitpass, showsCamera: true)
+                } else {
+                    _FaceLivenessDetectionView(
+                        viewModel: viewModel,
+                        cancelButtonOptions: cancelButtonOptions,
+                        videoView: {
+                            CameraView(
+                                faceLivenessDetectionViewModel: viewModel
+                            )
+                        }
                     )
                 }
-            )
+            }
             .onAppear {
                 setScreenForCheck()
             }
@@ -251,6 +285,19 @@ public struct FaceLivenessDetectorView: View {
                 viewModel.stopRecording()
             }
         }
+    }
+
+    /// Fitpass: the Fitpass scan screen, which reports success once its closing animation ends.
+    private func fitpassLayout(_ fitpass: FitpassConfiguration, showsCamera: Bool) -> some View {
+        FitpassScanLayout(
+            configuration: fitpass,
+            viewModel: viewModel,
+            showsCamera: showsCamera,
+            onSuccessSequenceFinished: {
+                isPresented = false
+                onCompletion(.success(()))
+            }
+        )
     }
 
     /// Advances from `.awaitingLivenessSession` to the get ready screen (or straight to the
@@ -323,6 +370,12 @@ public struct FaceLivenessDetectorView: View {
             completionHandler: { accessGranted in
                 guard accessGranted == true else {
                     diagnostics.onCameraPermissionDenied(status: "declined")
+                    // Fitpass: fail with cameraPermissionDenied, as Android's Fitpass detector does
+                    if fitpass != nil {
+                        DispatchQueue.main.async {
+                            viewModel.endCheck(with: .missingVideoPermission)
+                        }
+                    }
                     return
                 }
                 displayState = .awaitingLivenessSession(challenge)
@@ -343,7 +396,12 @@ public struct FaceLivenessDetectorView: View {
             viewModel.diagnostics.onCameraPermissionDenied(
                 status: cameraAuthorizationStatus == .restricted ? "restricted" : "denied"
             )
-            alertCameraAccessNeeded()
+            // Fitpass: fail with cameraPermissionDenied, as Android's Fitpass detector does
+            if fitpass != nil {
+                viewModel.endCheck(with: .missingVideoPermission)
+            } else {
+                alertCameraAccessNeeded()
+            }
         case .authorized:
             displayState = .awaitingLivenessSession(challenge)
         @unknown default:

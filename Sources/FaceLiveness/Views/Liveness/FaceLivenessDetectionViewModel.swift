@@ -59,6 +59,13 @@ class FaceLivenessDetectionViewModel: ObservableObject {
     var noFitStartTime: Date?
     let challengeOptions: ChallengeOptions
     nonisolated let diagnostics: LivenessSessionDiagnostics
+
+    /// Fitpass: `false` when the Fitpass layout draws its own oval, so AWS's face guide isn't
+    /// added. The check still uses the server's oval either way.
+    var drawsFaceGuide = true
+    /// Fitpass: a light-challenge view hosted full screen by the Fitpass layout. When set, the
+    /// colours are shown there instead of in the camera view.
+    var externalFreshnessView: FreshnessView?
     
     static var attemptCount: Int = 0
     static var attemptIdTimeStamp: Date = Date()
