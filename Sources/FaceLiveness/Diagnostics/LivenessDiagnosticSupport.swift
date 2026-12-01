@@ -9,7 +9,7 @@ import AVFoundation
 import UIKit
 import Amplify
 import InternalAmplifyCredentials
-@_spi(PredictionsFaceLiveness) import AWSPredictionsPlugin
+@_spi(PredictionsFaceLiveness) import FaceLivenessCore
 
 extension LivenessDeviceInfo {
     @MainActor static var current: LivenessDeviceInfo {

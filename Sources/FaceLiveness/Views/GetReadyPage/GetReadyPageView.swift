@@ -6,7 +6,7 @@
 //
 
 import SwiftUI
-@_spi(PredictionsFaceLiveness) import AWSPredictionsPlugin
+@_spi(PredictionsFaceLiveness) import FaceLivenessCore
 
 struct GetReadyPageView: View {
     @Environment(\.faceLivenessDetectorTheme) private var theme

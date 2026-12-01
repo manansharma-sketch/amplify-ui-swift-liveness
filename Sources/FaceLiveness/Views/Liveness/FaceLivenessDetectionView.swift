@@ -12,10 +12,10 @@ import AWSClientRuntime
 @_exported import protocol AWSPluginsCore.AWSCredentialsProvider
 @_exported import protocol AWSPluginsCore.AWSCredentials
 @_exported import protocol AWSPluginsCore.AWSTemporaryCredentials
-import AWSPredictionsPlugin
+import FaceLivenessCore
 import AVFoundation
 import Amplify
-@_spi(PredictionsFaceLiveness) import AWSPredictionsPlugin
+@_spi(PredictionsFaceLiveness) import FaceLivenessCore
 
 public struct FaceLivenessDetectorView: View {
     @StateObject var viewModel: FaceLivenessDetectionViewModel
@@ -56,7 +56,7 @@ public struct FaceLivenessDetectorView: View {
         self.challengeOptions = challengeOptions
 
         self.sessionTask = Task {
-            let session = try await AWSPredictionsPlugin.startFaceLivenessSession(
+            let session = try await FaceLivenessService.startFaceLivenessSession(
                 withID: sessionID,
                 credentialsProvider: credentialsProvider,
                 region: region,
@@ -104,7 +104,7 @@ public struct FaceLivenessDetectorView: View {
         self.challengeOptions = challengeOptions
 
         self.sessionTask = Task {
-            let session = try await AWSPredictionsPlugin.startFaceLivenessSession(
+            let session = try await FaceLivenessService.startFaceLivenessSession(
                 withID: sessionID,
                 credentialsProvider: credentialsProvider,
                 region: region,

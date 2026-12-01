@@ -8,7 +8,7 @@
 import XCTest
 import AVFoundation
 @testable import FaceLiveness
-@_spi(PredictionsFaceLiveness) import AWSPredictionsPlugin
+@_spi(PredictionsFaceLiveness) import FaceLivenessCore
 
 /// Waits for `videoChunker`'s writer to reach `status`, which `prepare()` changes off the
 /// calling thread.

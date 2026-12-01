@@ -16,7 +16,7 @@
 
 import SwiftUI
 import UIKit
-@_spi(PredictionsFaceLiveness) import AWSPredictionsPlugin
+@_spi(PredictionsFaceLiveness) import FaceLivenessCore
 
 // MARK: - Public API
 

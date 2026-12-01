@@ -7,7 +7,7 @@
 
 import XCTest
 @testable import FaceLiveness
-@_spi(PredictionsFaceLiveness) import AWSPredictionsPlugin
+@_spi(PredictionsFaceLiveness) import FaceLivenessCore
 
 /// How a check ends once its challenge is over: the last of the video, then the final event,
 /// then the empty video event that closes the stream.

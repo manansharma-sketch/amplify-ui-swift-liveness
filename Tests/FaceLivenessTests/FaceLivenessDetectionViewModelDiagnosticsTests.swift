@@ -9,7 +9,7 @@ import XCTest
 import Combine
 import AVFoundation
 @testable import FaceLiveness
-@_spi(PredictionsFaceLiveness) import AWSPredictionsPlugin
+@_spi(PredictionsFaceLiveness) import FaceLivenessCore
 
 /// The diagnostics hooks in `FaceLivenessDetectionViewModel` and its result handler: what each
 /// one reports, and that the check behaves as it does without them.

@@ -6,7 +6,7 @@
 //
 
 import AVFoundation
-@_spi(PredictionsFaceLiveness) import AWSPredictionsPlugin
+@_spi(PredictionsFaceLiveness) import FaceLivenessCore
 
 extension FaceLivenessDetectionViewModel {
     /// Ends the check with `error`, recording `cause` for the error's SessionError line.

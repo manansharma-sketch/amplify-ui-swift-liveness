@@ -7,7 +7,7 @@
 
 import SwiftUI
 import Combine
-@_spi(PredictionsFaceLiveness) import AWSPredictionsPlugin
+@_spi(PredictionsFaceLiveness) import FaceLivenessCore
 
 struct InstructionContainerView: View {
     @Environment(\.faceLivenessDetectorTheme) private var theme

@@ -7,7 +7,7 @@
 
 import UIKit
 import Amplify
-@_spi(PredictionsFaceLiveness) import AWSPredictionsPlugin
+@_spi(PredictionsFaceLiveness) import FaceLivenessCore
 
 extension FaceLivenessSession.DisplayColor {
     var uiColor: UIColor {

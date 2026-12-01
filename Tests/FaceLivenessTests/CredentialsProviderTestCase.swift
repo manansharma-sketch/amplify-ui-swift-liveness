@@ -9,8 +9,8 @@ import XCTest
 import SwiftUI
 import AWSPluginsCore
 @testable import FaceLiveness
-@testable import AWSPredictionsPlugin
-@_spi(PredictionsFaceLiveness) import AWSPredictionsPlugin
+@testable import FaceLivenessCore
+@_spi(PredictionsFaceLiveness) import FaceLivenessCore
 
 @MainActor
 final class CredentialsProviderTestCase: XCTestCase {

@@ -8,7 +8,7 @@
 import Foundation
 import CoreVideo
 import Amplify
-@_spi(PredictionsFaceLiveness) import AWSPredictionsPlugin
+@_spi(PredictionsFaceLiveness) import FaceLivenessCore
 
 /// One session's diagnostic lines, none per frame. Hooks arrive on several queues, so state is
 /// behind one lock and logging happens outside it.

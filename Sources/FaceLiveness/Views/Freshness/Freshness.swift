@@ -7,7 +7,7 @@
 
 import UIKit
 import Amplify
-@_spi(PredictionsFaceLiveness) import AWSPredictionsPlugin
+@_spi(PredictionsFaceLiveness) import FaceLivenessCore
 
 class Freshness {
     var colorSequences: [FaceLivenessSession.DisplayColor] = []

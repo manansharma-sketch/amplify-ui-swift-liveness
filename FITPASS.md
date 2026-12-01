@@ -75,3 +75,10 @@ Kept as small as possible, each change marked `Fitpass` so AWS updates merge eas
 - `Views/Liveness/FaceLivenessDetectionView.swift`: shows the Fitpass layout in Fitpass mode
 - `Views/Liveness/FaceLivenessDetectionViewModel.swift`: two switches
 - `Views/Liveness/LivenessViewController.swift`: honours those switches
+
+## Smaller dependencies
+
+The liveness streaming client (`Liveness/`, `Streaming/`, `Signing/` from amplify-swift 2.63.0's
+`AWSPredictionsPlugin`) is copied into `Sources/FaceLivenessCore`, so the package no longer depends
+on `AWSPredictionsPlugin` and the AWS SDK service clients it pulls in. That cuts about 10 MB from
+apps (Release arm64: 28.7 MB → 18.1 MB). See `Sources/FaceLivenessCore/README.md`.

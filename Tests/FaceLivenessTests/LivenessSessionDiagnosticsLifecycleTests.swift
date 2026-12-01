@@ -9,7 +9,7 @@ import XCTest
 import CoreVideo
 import Amplify
 @testable import FaceLiveness
-@_spi(PredictionsFaceLiveness) import AWSPredictionsPlugin
+@_spi(PredictionsFaceLiveness) import FaceLivenessCore
 
 /// The face detection watchdog, the overlap statistics, how errors and outcomes are reported, and
 /// what happens once a session has ended, with a recording logger, a clock and a manual scheduler.

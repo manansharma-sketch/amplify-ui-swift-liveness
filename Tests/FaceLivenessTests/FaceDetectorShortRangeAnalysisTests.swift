@@ -9,7 +9,7 @@ import XCTest
 import CoreML
 import VideoToolbox
 @testable import FaceLiveness
-@_spi(PredictionsFaceLiveness) import AWSPredictionsPlugin
+@_spi(PredictionsFaceLiveness) import FaceLivenessCore
 
 final class FaceDetectorShortRangeAnalysisTests: XCTestCase {
     /// Supplies a session configuration as the view model does; the model holds it weakly.

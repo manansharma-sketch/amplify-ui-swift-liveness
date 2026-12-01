@@ -7,7 +7,7 @@
 
 import XCTest
 @testable import FaceLiveness
-@_spi(PredictionsFaceLiveness) import AWSPredictionsPlugin
+@_spi(PredictionsFaceLiveness) import FaceLivenessCore
 
 final class ChallengeOptionsTests: XCTestCase {
 

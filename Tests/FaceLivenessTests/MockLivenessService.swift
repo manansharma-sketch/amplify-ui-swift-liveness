@@ -7,7 +7,7 @@
 
 import Foundation
 @testable import FaceLiveness
-@_spi(PredictionsFaceLiveness) import AWSPredictionsPlugin
+@_spi(PredictionsFaceLiveness) import FaceLivenessCore
 
 class MockLivenessService {
 

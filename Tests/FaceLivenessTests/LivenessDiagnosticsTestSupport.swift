@@ -8,7 +8,7 @@
 import Foundation
 import Amplify
 @testable import FaceLiveness
-@_spi(PredictionsFaceLiveness) import AWSPredictionsPlugin
+@_spi(PredictionsFaceLiveness) import FaceLivenessCore
 
 /// Records every line logged, with its level.
 final class MockLogger: Logger, @unchecked Sendable {

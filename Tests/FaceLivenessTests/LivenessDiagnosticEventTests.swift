@@ -12,8 +12,8 @@ import Amplify
 // with the SPI, which FaceLivenessSessionError.diagnosticName inherits from its type
 @_spi(PredictionsFaceLiveness) @testable import FaceLiveness
 // for FaceLivenessSessionError(code:)
-@testable import AWSPredictionsPlugin
-@_spi(PredictionsFaceLiveness) import AWSPredictionsPlugin
+@testable import FaceLivenessCore
+@_spi(PredictionsFaceLiveness) import FaceLivenessCore
 
 /// How each diagnostic line renders, and the name, close code, cause and format tables behind its fields.
 final class LivenessDiagnosticEventTests: XCTestCase {

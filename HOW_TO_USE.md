@@ -21,6 +21,7 @@ What the fork changes:
 | Light challenge | Inside the camera view | Full screen, above the layout |
 | REC dot, close button | Shown | Hidden by default |
 | Camera permission denied | Alert asking to open Settings | Fails with `.cameraPermissionDenied` |
+| Dependencies | `AWSPredictionsPlugin` (pulls in Comprehend, Polly, Rekognition, Textract, Transcribe, Translate clients) | Only `Amplify`, `AWSPluginsCore`, `AWSCognitoAuthPlugin`; the liveness client is built in (`FaceLivenessCore`) |
 
 Unchanged: the oval size and position (sent by the server), timeouts, face-fit logic, the light challenge and the video upload. The original `FaceLivenessDetectorView` still ships and works as before, so you can use either view.
 
@@ -39,6 +40,15 @@ You need an iOS 15+ app built with Swift 5.7+ tools, plus an AWS account with Re
 | AWS backend | A server endpoint that calls Rekognition `CreateFaceLivenessSession` and `GetFaceLivenessSessionResults` |
 | Client credentials | Cognito (via Amplify Auth) or your own `AWSCredentialsProvider`, allowed to call `rekognition:StartFaceLivenessSession` |
 | Info.plist | `NSCameraUsageDescription` |
+
+**App size**: measured in a Release arm64 build, linked and with symbols stripped.
+
+| Version | Installed | Download (gzip estimate) |
+| --- | --- | --- |
+| Upstream `amplify-ui-swift-liveness` | about 29 MB | about 9.3 MB |
+| This fork | about 18 MB | about 6.4 MB |
+
+The fork drops `AWSPredictionsPlugin` and the six AWS SDK service clients it brings in, which the liveness check never used. Most of the remaining size is Cognito (`AWSCognitoAuthPlugin`), which you already have if your app uses Amplify Auth. Exact numbers depend on your app; use Xcode's App Thinning Size Report for yours.
 
 ## Installation
 

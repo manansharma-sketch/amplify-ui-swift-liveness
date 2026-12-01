@@ -8,7 +8,7 @@
 import UIKit
 import XCTest
 @testable import FaceLiveness
-@_spi(PredictionsFaceLiveness) import AWSPredictionsPlugin
+@_spi(PredictionsFaceLiveness) import FaceLivenessCore
 
 /// Records the oval rects the view model asks to have drawn, and the no-light checks it completes.
 final class MockLivenessViewControllerPresenter: FaceLivenessViewControllerPresenter {
